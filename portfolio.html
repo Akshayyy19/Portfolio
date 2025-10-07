@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Your Name — Fullstack Developer</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#ffffff;
+    --text:#111;
+    --accent:#ff3b8a;
+    --container:1200px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:var(--text);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  .container{max-width:var(--container); margin:0 auto; padding:0 24px; position:relative;}
+
+  /* Header */
+  header.site-header{height:74px; display:flex; align-items:center; justify-content:center;}
+  .site-header .inner{width:100%; display:flex; align-items:center; gap:24px; justify-content:space-between;}
+  .logo{font-weight:700; font-size:20px; font-family:"Poppins";}
+  nav a{margin:0 12px; text-decoration:none; color:var(--text); font-weight:500;}
+  .lang-toggle{opacity:.6; font-size:14px; border:1px solid #eee; padding:6px 8px; border-radius:6px}
+  .contact-btn{background:#111;color:#fff;padding:8px 14px;border-radius:8px;border:none;cursor:pointer}
+
+  /* HERO */
+  .hero{min-height:calc(100vh - 74px); display:flex; align-items:center; position:relative; overflow:hidden;}
+  .hero .inner{position:relative; text-align:center; padding-top:40px; padding-bottom:140px;}
+
+  .intro {margin-bottom:18px; font-size:18px; opacity:.8}
+  .hero-title{line-height:0.85; margin:0; position:relative; z-index:1; pointer-events:none;}
+  .hero-title .heavy{
+    display:block;
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(48px, 9vw, 140px);
+    letter-spacing: -2px;
+    color:var(--text);
+  }
+  .hero-title .outline{
+    display:block;
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(64px, 14vw, 220px);
+    color: transparent;
+    -webkit-text-stroke: 2px var(--text);
+    text-stroke: 2px var(--text);
+    opacity:.95;
+    margin-top:-8px;
+  }
+
+  .location{margin-top:14px; opacity:.8}
+
+  /* portrait overlapping */
+  .hero-photo{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-10px;
+    width:320px;
+    max-width:35vw;
+    border-radius:6px;
+    filter:grayscale(100%);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    z-index:3;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .hero-photo:hover{ transform: translateX(-50%) translateY(-6px) scale(1.02); box-shadow:0 30px 80px rgba(0,0,0,0.18); }
+
+  /* small circular button in center of heading */
+  .center-cta{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    top:40%;
+    z-index:4;
+    background:#fff;
+    width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.12); border:2px solid #fff;
+    cursor:pointer;
+  }
+
+  .cta-row{margin-top:220px; display:flex; gap:18px; justify-content:center; z-index:4; position:relative}
+  .btn{padding:12px 18px; border-radius:8px; text-decoration:none; font-weight:600; display:inline-block}
+  .btn.primary{background:var(--accent); color:white;}
+  .btn.outline{background:transparent; border:2px solid rgba(0,0,0,0.12); color:var(--text);}
+
+  /* Projects / sections */
+  section.content{padding:100px 0;}
+  .projects-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:24px;}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .hero-photo{width:220px; bottom:-8px; max-width:40vw}
+    .cta-row{margin-top:160px}
+    .hero-title .outline{ -webkit-text-stroke: 1.5px var(--text); }
+  }
+  @media (max-width:600px){
+    header.site-header{height:64px}
+    .hero{min-height:calc(100vh - 64px)}
+    .hero .inner{padding-bottom:100px}
+    .hero-title .outline{display:none} /* hide big outline on small screens for clarity */
+    .hero-title .heavy{font-size: clamp(28px,7vw,56px)}
+    .hero-photo{position:relative; transform:none; left:auto; bottom:auto; margin:18px auto 0; display:block; width:50%;}
+    .cta-row{margin-top:18px; flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container inner">
+    <div class="logo">YourName<span style="color:var(--accent)">.</span></div>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="lang-toggle">EN</div>
+      <button class="contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">hello@you.com</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Intro">
+    <div class="container inner">
+      <p class="intro">👋 Hi — I'm <strong>Your Name</strong>, a Full-Stack Developer building fast, reliable web apps.</p>
+
+      <h1 class="hero-title" aria-hidden="true">
+        <span class="heavy">Fullstack</span>
+        <span class="outline">Developer</span>
+      </h1>
+
+      <p class="location">based in YourCity, Country.</p>
+
+      <div class="center-cta" title="Scroll to projects" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+        ➤
+      </div>
+
+      <img src="hero.jpg" alt="Portrait of Your Name" class="hero-photo">
+
+      <div class="cta-row">
+        <a class="btn primary" href="#projects">View My Work</a>
+        <a class="btn outline" href="#contact">Let's Talk</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Example projects section -->
+  <section id="projects" class="content container">
+    <h2>Selected Projects</h2>
+    <div class="projects-grid">
+      <div class="card">
+        <h3>Project A</h3>
+        <p>React + Node.js app — realtime data, auth, deployment</p>
+      </div>
+      <div class="card">
+        <h3>Project B</h3>
+        <p>Next.js e-commerce — SSR, payments, CI/CD</p>
+      </div>
+      <div class="card">
+        <h3>Project C</h3>
+        <p>Microservices + Docker — async processing, Redis</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="content container">
+    <h2>About</h2>
+    <p>Short bio / skills / tech stack and a downloadable resume link.</p>
+  </section>
+
+  <section id="contact" class="content container">
+    <h2>Contact</h2>
+    <p>Email: hello@you.com</p>
+    <!-- optional: form with Formspree or Netlify forms -->
+  </section>
+</main>
+
+<footer style="padding:40px 0; text-align:center; color:rgba(0,0,0,.6)">
+  © Your Name — Fullstack Developer
+</footer>
+
+</body>
+</html>
